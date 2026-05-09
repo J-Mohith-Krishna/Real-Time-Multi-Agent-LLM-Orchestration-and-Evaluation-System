@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+uvicorn.*.log
+uvicorn.step*.log
+app/evaluation/evaluation.sqlite3
+app/tools/orchestration.sqlite3

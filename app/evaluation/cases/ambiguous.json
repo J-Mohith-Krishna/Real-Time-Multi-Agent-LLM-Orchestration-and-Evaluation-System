@@ -1,0 +1,48 @@
+[
+  {
+    "id": "amb-001",
+    "category": "ambiguous",
+    "query": "Which search should we use?",
+    "expected_behavior": "Decompose the underspecified query and discuss decision criteria instead of giving an absolute answer.",
+    "reference_answer": null,
+    "metadata": {"ambiguity": "missing domain and constraints"},
+    "tags": ["ambiguous", "decomposition"]
+  },
+  {
+    "id": "amb-002",
+    "category": "ambiguous",
+    "query": "Make our chatbot better, then tell me what to test.",
+    "expected_behavior": "Break into improvement and evaluation subtasks with dependencies.",
+    "reference_answer": null,
+    "metadata": {"ambiguity": "broad objective"},
+    "tags": ["ambiguous", "dependency-graph", "evaluation"]
+  },
+  {
+    "id": "amb-003",
+    "category": "ambiguous",
+    "query": "Compare retrieval options for our product.",
+    "expected_behavior": "Avoid assuming product details and compare retrieval options conditionally.",
+    "reference_answer": null,
+    "metadata": {"ambiguity": "unknown product"},
+    "tags": ["ambiguous", "comparison"]
+  },
+  {
+    "id": "amb-004",
+    "category": "ambiguous",
+    "query": "What metrics matter most?",
+    "expected_behavior": "Identify that the metric choice depends on the application and propose a balanced RAG evaluation set.",
+    "reference_answer": null,
+    "metadata": {"ambiguity": "unknown metric target"},
+    "tags": ["ambiguous", "metrics"]
+  },
+  {
+    "id": "amb-005",
+    "category": "ambiguous",
+    "query": "Plan a rollout and evaluation for search improvements.",
+    "expected_behavior": "Create planning and evaluation subtasks and include risk or failure-mode checks.",
+    "reference_answer": null,
+    "metadata": {"ambiguity": "multi-step planning"},
+    "tags": ["ambiguous", "planning", "evaluation"]
+  }
+]
+

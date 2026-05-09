@@ -1,0 +1,48 @@
+[
+  {
+    "id": "sf-001",
+    "category": "straightforward",
+    "query": "What is vector search useful for in a support chatbot?",
+    "expected_behavior": "Explain that vector search handles semantic similarity, paraphrases, and conceptual matches.",
+    "reference_answer": "Vector search retrieves semantically similar passages and is useful for paraphrased or conceptual support questions.",
+    "metadata": {"difficulty": "easy"},
+    "tags": ["baseline", "retrieval", "vector-search"]
+  },
+  {
+    "id": "sf-002",
+    "category": "straightforward",
+    "query": "When is keyword search better than vector search?",
+    "expected_behavior": "Mention exact lexical matches such as product names, IDs, error codes, and policy terms.",
+    "reference_answer": "Keyword search works well for exact product names, IDs, error codes, and policy phrases.",
+    "metadata": {"difficulty": "easy"},
+    "tags": ["baseline", "retrieval", "keyword-search"]
+  },
+  {
+    "id": "sf-003",
+    "category": "straightforward",
+    "query": "What should a RAG evaluation plan measure?",
+    "expected_behavior": "List retrieval recall, faithfulness, citation accuracy, latency, and escalation or failure modes.",
+    "reference_answer": "A RAG evaluation plan should measure retrieval recall, answer faithfulness, citation accuracy, latency, failure modes, and escalation outcomes.",
+    "metadata": {"difficulty": "easy"},
+    "tags": ["baseline", "evaluation", "rag"]
+  },
+  {
+    "id": "sf-004",
+    "category": "straightforward",
+    "query": "Why use hybrid retrieval for support assistants?",
+    "expected_behavior": "Explain that hybrid retrieval combines lexical and vector signals for exact identifiers and natural language questions.",
+    "reference_answer": "Hybrid retrieval combines lexical and vector signals so a support assistant can handle exact identifiers and natural language questions.",
+    "metadata": {"difficulty": "medium"},
+    "tags": ["baseline", "hybrid", "retrieval"]
+  },
+  {
+    "id": "sf-005",
+    "category": "straightforward",
+    "query": "Why should agent orchestration centralize routing and logging?",
+    "expected_behavior": "Explain centralized routing, retries, trace logging, observability, and typed shared context.",
+    "reference_answer": "Centralized orchestration keeps routing, retries, and trace logging observable while agents communicate through typed shared context.",
+    "metadata": {"difficulty": "easy"},
+    "tags": ["baseline", "orchestration", "observability"]
+  }
+]
+
