@@ -649,3 +649,118 @@ docker compose up
 - The API and worker share the same application image.
 - Persistent PostgreSQL data is stored in a named Docker volume.
 - Adminer provides a lightweight browser-based interface for inspecting stored data.
+
+## Step 9: Repository Documentation and Engineering Notes
+
+This repository is designed to be understandable and reproducible by a reviewer with no prior context.
+
+### Full Setup Instructions
+
+The README provides:
+
+- Local installation steps
+- Docker-based deployment
+- API examples
+- Evaluation commands
+- Prompt optimization workflow
+
+### Architecture Diagram
+
+```text
+User
+  ↓
+FastAPI API
+  ↓
+Orchestrator
+  ↓
+Shared Context
+  ↓
+Agents
+  ├── Decomposition Agent
+  ├── Retrieval Agent
+  ├── Critique Agent
+  └── Synthesis Agent
+  ↓
+Tools
+  ├── Web Search Tool
+  ├── Python Sandbox Tool
+  ├── Database Lookup Tool
+  └── Self Reflection Tool
+  ↓
+Evaluation Pipeline
+  ↓
+Prompt Optimization Meta-Agent
+  ↓
+Human Approval Workflow
+  ↓
+Targeted Re-Evaluation
+  ↓
+Streaming + Observability + Storage
+```
+
+### Agent Decision Boundaries
+
+#### Orchestrator
+
+Responsible for all routing, tool execution, retries, budget enforcement, and inter-agent handoffs.
+
+#### Decomposition Agent
+
+Creates typed subtasks and dependency graphs from ambiguous queries.
+
+#### Retrieval Agent
+
+Produces evidence-backed claims using multi-hop retrieval.
+
+#### Critique Agent
+
+Evaluates claims, flags unsupported spans, and assigns confidence scores.
+
+#### Synthesis Agent
+
+Resolves critique feedback and generates the final answer with provenance.
+
+#### Compression Agent
+
+Summarizes only conversational filler when context budgets are exceeded.
+
+#### Prompt Optimization Agent
+
+Analyzes evaluation failures and proposes prompt rewrites for human review.
+
+### Known Limitations
+
+- Retrieval uses a local mock knowledge base rather than a production search engine.
+- Token estimation is heuristic and not tokenizer-exact.
+- The worker is a lightweight heartbeat process rather than a full queue system.
+- The tool layer uses stubs for demonstration rather than external services.
+- SQLite remains the canonical persistence layer even though PostgreSQL is included for containerization.
+
+### What the Self-Improving Prompt Loop Does
+
+- Identifies low-performing prompts from evaluation data.
+- Proposes rewritten prompts with diffs and justifications.
+- Stores proposals for human review.
+- Activates approved prompts as new versions.
+- Re-runs only affected failed cases.
+- Stores before/after performance deltas.
+
+### What the Self-Improving Prompt Loop Does Not Do
+
+- It does not automatically modify prompts.
+- It does not deploy changes without human approval.
+- It does not guarantee performance improvements.
+- It does not alter application code.
+
+### What I Would Build Next
+
+- Integrate a real LLM provider and tokenizer.
+- Replace retrieval stubs with live search and vector databases.
+- Introduce a production job queue (e.g., Celery or RQ).
+- Add authentication and role-based access control.
+- Build a richer observability dashboard.
+- Expand the evaluation corpus and scoring logic.
+
+### Honest Assessment
+
+The project prioritizes transparency and reproducibility over raw model capability. The orchestration, evaluation, and optimization infrastructure is production-oriented, while several components (retrieval, token estimation, and worker scheduling) are intentionally simplified to keep the implementation understandable and auditable.
