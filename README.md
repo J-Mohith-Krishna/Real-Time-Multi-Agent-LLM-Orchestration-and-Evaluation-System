@@ -578,3 +578,74 @@ Example:
   "message": "No evaluation run found with the specified ID.",
   "job_id": null
 }
+
+## Step 8: Containerization
+
+The project is fully containerized using Docker and Docker Compose. All services start with zero manual setup.
+
+### Services
+
+- `api` — FastAPI application server
+- `worker` — Background worker process
+- `db` — PostgreSQL database
+- `adminer` — Lightweight database and log inspection interface
+
+### Configuration
+
+All configuration is provided exclusively through environment variables.
+
+Template file:
+
+```text
+.env.example
+```
+
+Local runtime file:
+
+```text
+.env
+```
+
+No credentials are hardcoded in the repository.
+
+### Build and Run
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+### Service URLs
+
+- FastAPI documentation: `http://localhost:8000/docs`
+- Adminer interface: `http://localhost:8080`
+
+### Background Worker
+
+`app/worker.py` implements a lightweight long-running process that emits heartbeat logs and demonstrates a dedicated asynchronous worker service. This process can later be extended to run scheduled evaluations, prompt optimization, or maintenance tasks.
+
+### Docker Files Included
+
+- `Dockerfile`
+- `.dockerignore`
+- `docker-compose.yml`
+- `.env.example`
+
+### Container Architecture
+
+```text
+docker compose up
+        │
+        ├── api        → FastAPI application server
+        ├── worker     → Background worker process
+        ├── db         → PostgreSQL database
+        └── adminer    → Database and log inspection interface
+```
+
+### Design Notes
+
+- All services can be started with a single command.
+- Environment variables are the only configuration mechanism.
+- The API and worker share the same application image.
+- Persistent PostgreSQL data is stored in a named Docker volume.
+- Adminer provides a lightweight browser-based interface for inspecting stored data.
