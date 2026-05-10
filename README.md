@@ -764,3 +764,15 @@ Analyzes evaluation failures and proposes prompt rewrites for human review.
 ### Honest Assessment
 
 The project prioritizes transparency and reproducibility over raw model capability. The orchestration, evaluation, and optimization infrastructure is production-oriented, while several components (retrieval, token estimation, and worker scheduling) are intentionally simplified to keep the implementation understandable and auditable.
+
+## AI Assistance Disclosure
+
+AI tools including ChatGPT and Codex were used to accelerate development, generate implementation scaffolding, and improve documentation.
+
+Specific uses included:
+- Discussing architecture options and design tradeoffs
+- Generating boilerplate code and Docker configuration
+- Drafting and refining README documentation
+- Explaining implementation concepts and assisting with debugging
+
+All generated code and documentation were reviewed, integrated, tested, and validated manually. Final design decisions, implementation choices, and submission responsibility are my own.
